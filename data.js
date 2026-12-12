@@ -1,20 +1,70 @@
-// Lease & Tell pilot properties. Source: workspace/lease-and-tell/usc-housing-catalog.md (verified Dec 9, 2026).
-// No invented prices, ratings, or reviews. Only University Gateway has a published price.
+// Lease & Tell properties. Cross-checked Dec 12, 2026 against USC Housing (housing.usc.edu
+// Building Code List + locations map) and the Dec 9, 2026 catalog at
+// workspace/lease-and-tell/usc-housing-catalog.md. No invented prices, ratings, or reviews.
+// Only University Gateway has a published price. Family/JD/veterans-only USC buildings
+// (Bel-Air, Regent, Sunset, Terrace, Founders, Veterans' Housing) are excluded.
 const PROPERTIES = [
+  // Dorms - on-campus residential colleges (USC Housing)
   { id: "birnkrant", name: "Birnkrant Residential College", type: "Dorms", area: "On campus, central", address: "642 W 34th St, Los Angeles, CA 90089", price: null },
   { id: "new-north", name: "New North Residential College", type: "Dorms", area: "On campus, central", address: "635 McCarthy Way, Los Angeles, CA 90089", price: null },
+  { id: "marks-tower", name: "Marks Tower", type: "Dorms", area: "On campus, South Residential College", address: "612 Hellman Way, Los Angeles, CA 90089", price: null },
+  { id: "pardee-tower", name: "Pardee Tower", type: "Dorms", area: "On campus, South Residential College", address: "614 Hellman Way, Los Angeles, CA 90089", price: null },
   { id: "mccarthy-honors", name: "McCarthy Honors Residential College", type: "Dorms", area: "USC Village, on campus", address: "3069 S McClintock Ave, Los Angeles, CA 90089", price: null },
+  { id: "cale-irani", name: "Cale and Irani Residential College", type: "Dorms", area: "USC Village, on campus", address: "929 W Jefferson Blvd, Los Angeles, CA 90089", price: null },
+  { id: "cowlings-ilium", name: "Cowlings and Ilium Residential College", type: "Dorms", area: "USC Village, on campus", address: "3131 S Hoover St, Los Angeles, CA 90089", price: null },
+  { id: "nemirovsky-bohnett", name: "Nemirovsky and Bohnett Residential College", type: "Dorms", area: "USC Village, on campus", address: "3201 S Hoover St, Los Angeles, CA 90089", price: null },
+  { id: "mcmorrow", name: "McMorrow Residential College", type: "Dorms", area: "USC Village, on campus", address: "835 W Jefferson Blvd, Los Angeles, CA 90089", price: null },
   { id: "parkside-ah", name: "Parkside Arts & Humanities Residential College", type: "Dorms", area: "Parkside, southwest campus", address: "930 W 37th Pl, Los Angeles, CA 90089", price: null },
   { id: "parkside-international", name: "Parkside International Residential College", type: "Dorms", area: "Parkside, southwest campus", address: "3771 S McClintock Ave, Los Angeles, CA 90089", price: null },
   { id: "webb-tower", name: "Webb Tower", type: "Dorms", area: "On campus, West Residential College", address: "1015 W 34th St, Los Angeles, CA 90089", price: null },
   { id: "parkside-apartments", name: "Parkside Apartments", type: "Dorms", area: "Parkside, southwest campus", address: "2730 S McClintock Ave, Los Angeles, CA 90089", price: null },
+  // Apartments - USC Housing, North University Park
   { id: "cardinal-gardens", name: "Cardinal Gardens", type: "Apartments", area: "North University Park, USC Housing", address: "3131 S McClintock Ave, Los Angeles, CA 90007", price: null },
+  { id: "mcclintock-apartments", name: "McClintock Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "1076 and 1082 W 30th St, Los Angeles, CA 90007", price: null },
+  { id: "century-apartments", name: "Century Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "3115 S Orchard St, Los Angeles, CA 90007", price: null },
+  { id: "fairmont-apartments", name: "Fairmont Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "2629 Portland St, Los Angeles, CA 90007", price: null },
+  { id: "helena-apartments", name: "Helena Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "1220 W 28th St, Los Angeles, CA 90007", price: null },
+  { id: "la-sorbonne", name: "La Sorbonne Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "1170 W 31st St, Los Angeles, CA 90007", price: null },
+  { id: "manor-apartments", name: "Manor Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "2636 Portland St, Los Angeles, CA 90007", price: null },
+  { id: "pacific-apartments", name: "Pacific Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "2637 Severance St, Los Angeles, CA 90007", price: null },
+  { id: "regal-trojan", name: "Regal Trojan Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "870 W Adams Blvd, Los Angeles, CA 90007", price: null },
+  { id: "senator-apartments", name: "Senator Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "1101-1109 W 28th St and 2715-2733 S Hoover St, Los Angeles, CA 90007", price: null },
+  { id: "seven-gables", name: "Seven Gables Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "620 W 30th St, Los Angeles, CA 90007", price: null },
+  { id: "sierra-apartments", name: "Sierra Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "2638 Portland St, Los Angeles, CA 90007", price: null },
+  { id: "twin-palms", name: "Twin Palms Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "2635 Portland St, Los Angeles, CA 90007", price: null },
+  { id: "university-regent", name: "University Regent Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "1217 W 27th St, Los Angeles, CA 90007", price: null },
+  { id: "vista-apartments", name: "Vista Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "2701 Severance St, Los Angeles, CA 90007", price: null },
+  { id: "windsor-apartments", name: "Windsor Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "1149 W 28th St, Los Angeles, CA 90007", price: null },
+  { id: "annenberg-house", name: "Annenberg House", type: "Apartments", area: "North University Park, USC Housing", address: "711 W 29th St, Los Angeles, CA 90007", price: null },
+  { id: "cardinal-n-gold", name: "Cardinal 'N Gold", type: "Apartments", area: "North University Park, USC Housing", address: "737 W 30th St, Los Angeles, CA 90007", price: null },
+  { id: "hillview", name: "Hillview", type: "Apartments", area: "North University Park, USC Housing", address: "2605 Severance St, Los Angeles, CA 90007", price: null },
+  { id: "max-kade-house", name: "Max Kade House", type: "Apartments", area: "North University Park, USC Housing", address: "2718 S Hoover St, Los Angeles, CA 90007", price: null },
+  { id: "severance-street", name: "Severance Street Apartments", type: "Apartments", area: "North University Park, USC Housing", address: "2630 Severance St, Los Angeles, CA 90007", price: null },
+  { id: "stardust", name: "Stardust", type: "Apartments", area: "North University Park, USC Housing", address: "634 W 27th St, Los Angeles, CA 90007", price: null },
+  { id: "troy-east", name: "Troy East", type: "Apartments", area: "North University Park, USC Housing", address: "3025 Royal St, Los Angeles, CA 90007", price: null },
+  { id: "troy-hall", name: "Troy Hall", type: "Apartments", area: "North University Park, USC Housing", address: "3025 Royal St, Los Angeles, CA 90007", price: null },
+  { id: "troyland", name: "Troyland", type: "Apartments", area: "North University Park, USC Housing (graduate)", address: "955-959 W Adams Blvd, Los Angeles, CA 90007", price: null },
+  { id: "centennial", name: "Centennial", type: "Apartments", area: "North University Park, USC Housing (graduate)", address: "2390 Portland St, Los Angeles, CA 90007", price: null },
+  // Apartments / Houses - private off-campus near USC
   { id: "the-lorenzo", name: "The Lorenzo", type: "Apartments", area: "West Adams", address: "325 W Adams Blvd, Los Angeles, CA 90007", price: null },
   { id: "university-gateway", name: "University Gateway", type: "Apartments", area: "Figueroa Corridor", address: "3335 S Figueroa St, Los Angeles, CA 90007", price: "$7,200/semester per person (published USC Housing 2026-2027 rate)" },
   { id: "west-27th-place", name: "West 27th Place", type: "Apartments", area: "North of campus / Figueroa", address: "530 W 27th St, Los Angeles, CA 90007", price: null },
   { id: "the-505", name: "The 505", type: "Apartments", area: "Figueroa Corridor", address: "505 W 31st St, Los Angeles, CA 90007", price: null },
-  { id: "tuscany", name: "Tuscany Apartments", type: "Apartments", area: "Figueroa Corridor", address: "3770 S Figueroa St, Los Angeles, CA 90007", price: null },
   { id: "hub-la-figueroa", name: "Hub LA Figueroa", type: "Apartments", area: "Figueroa Corridor", address: "2722 S Figueroa St, Los Angeles, CA 90007", price: null },
-  { id: "shrine-collection", name: "Shrine Collection", type: "Apartments", area: "North University Park, Shrine Pl", address: "3030 Shrine Pl, Los Angeles, CA 90007", price: null }
+  { id: "hub-la-coliseum", name: "Hub LA Coliseum", type: "Apartments", area: "Figueroa Corridor, south of campus", address: "3800 S Figueroa St, Los Angeles, CA 90037", price: null },
+  { id: "tuscany", name: "Tuscany Apartments", type: "Apartments", area: "Figueroa Corridor", address: "3770 S Figueroa St, Los Angeles, CA 90007", price: null },
+  { id: "icon-plaza", name: "Icon Plaza", type: "Apartments", area: "Figueroa / Exposition, south of campus", address: "3584 S Figueroa St, Los Angeles, CA 90007", price: null },
+  { id: "shrine-collection", name: "Shrine Collection", type: "Apartments", area: "North University Park, Shrine Pl", address: "3030 Shrine Pl, Los Angeles, CA 90007", price: null },
+  { id: "3025-mansion", name: "3025 Mansion", type: "Apartments", area: "Figueroa Corridor", address: "3025 S Figueroa St, Los Angeles, CA 90007", price: null },
+  { id: "the-standard", name: "The Standard at Los Angeles", type: "Apartments", area: "Figueroa / Exposition, south of campus", address: "3900 S Figueroa St, Los Angeles, CA 90037", price: null },
+  { id: "oasis-at-the-row", name: "Oasis at the ROW", type: "Apartments", area: "North University Park, Portland St", address: "2714 Portland St, Los Angeles, CA 90007", price: null },
+  { id: "the-hive-ellendale", name: "The Hive on Ellendale", type: "Apartments", area: "West of campus, Ellendale Pl", address: "2652-2656 Ellendale Pl, Los Angeles, CA 90007", price: null },
+  { id: "the-tower", name: "The Tower", type: "Apartments", area: "North University Park, 29th/Hoover", address: "1102 W 29th St, Los Angeles, CA 90007", price: null },
+  { id: "the-mirage", name: "The Mirage", type: "Apartments", area: "North University Park, 30th St", address: "947 W 30th St, Los Angeles, CA 90007", price: null },
+  { id: "trojan-palms", name: "Trojan Palms", type: "Apartments", area: "North University Park, 30th St", address: "1115-1129 W 30th St, Los Angeles, CA 90007", price: null },
+  { id: "oasis-on-orchard", name: "Oasis on Orchard", type: "House", area: "North of campus, Orchard Ave", address: "2909 Orchard Ave, Los Angeles, CA 90007", price: null },
+  { id: "oasis-west", name: "Oasis West", type: "Apartments", area: "West of campus, Ellendale Pl", address: "2670 Ellendale Pl, Los Angeles, CA 90007", price: null },
+  { id: "the-oasis", name: "The Oasis", type: "House", area: "South of campus, 35th St (co-living)", address: "1600 W 35th St, Los Angeles, CA 90018", price: null },
+  { id: "807-w-30th", name: "807-813 W 30th St", type: "Apartments", area: "North University Park, 30th St", address: "807-813 W 30th St, Los Angeles, CA 90007", price: null }
 ];
 const TAGS = ["Quiet space", "Social atmosphere", "Good management", "Bad management", "Clean", "Dirty", "Safe area", "Sketchy area", "Good amenities", "Bad wifi", "Close to campus", "Far walk", "Budget friendly", "Overpriced", "Good roommates vibe", "Thin walls"];
