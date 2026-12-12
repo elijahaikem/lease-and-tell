@@ -25,7 +25,11 @@
   .btn { display: inline-block; background: #990000; color: #fff; border: none; padding: 10px 22px; font-size: 15px; font-weight: bold; border-radius: 3px; cursor: pointer; margin-top: 12px; }
   .btn:hover { background: #7a0000; text-decoration: none; }
   .btn.secondary { background: #fff; color: #990000; border: 1px solid #990000; }
-  .filters { border: 1px solid #ddd; padding: 14px; margin: 24px 0 16px; background: #fafafa; }
+  .filters { border: 1px solid #ddd; padding: 14px; margin: 10px 0 16px; background: #fafafa; }
+  .filter-bar { display: flex; gap: 10px; align-items: center; margin: 22px 0 4px; flex-wrap: wrap; }
+  .filter-toggle { background: #000; color: #fff; border: none; padding: 9px 18px; font-size: 14px; font-weight: bold; border-radius: 3px; cursor: pointer; }
+  .filter-toggle:hover { background: #333; }
+  .active-chips { font-size: 13px; color: #444; }
   .filters h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .pill { border: 1px solid #bbb; background: #fff; padding: 5px 12px; border-radius: 14px; font-size: 13px; cursor: pointer; }
@@ -96,7 +100,7 @@
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script>
-const state = { q: "", type: "All", area: "All", matters: "", sort: "name", view: "home", propId: null };
+const state = { q: "", type: "All", area: "All", matters: "", sort: "name", view: "home", propId: null, filtersOpen: false };
 let reviews = [];        // {property_id, rating, would_live_again, tags, body, created_at}
 let extraProps = [];     // user-added properties
 const ONLINE = !!(typeof SUPABASE_URL !== "undefined" && SUPABASE_URL && SUPABASE_ANON_KEY);
@@ -183,15 +187,23 @@ function homeHTML() {
     '<p class="scope">Lease &amp; Tell covers USC dorms and off-campus housing near USC, apartments and houses included. Reviews are anonymous. No account needed.</p>' +
     '<button class="btn" onclick="openReview()">Rate a place</button></section>';
   if (!ONLINE) h += '<div class="notice">Public posting is being set up. Right now reviews you write stay on this device so you can see how it works.</div>';
-  h += '<div class="filters"><h2>Find a place</h2>' +
-    '<div class="field"><label>Type</label>' + pillRow(["All","Dorms","Apartments","House"], state.type, "setType") + '</div>' +
-    '<div class="field"><label>Area</label>' + pillRow(areas, state.area, "setArea") + '</div>' +
-    '<div class="field"><label>What matters to you</label>' + pillRow(TAGS, state.matters, "setMatters") + '</div>' +
-    '<div class="sort-row"><label for="sortSel"><strong>Sort by</strong></label><select id="sortSel" onchange="state.sort=this.value;render();">' +
+  const activeCount = (state.type!=="All"?1:0) + (state.area!=="All"?1:0) + (state.matters?1:0);
+  const chips = [state.type!=="All"?state.type:"", state.area!=="All"?state.area:"", state.matters].filter(Boolean).join(" · ");
+  h += '<div class="filter-bar"><button class="filter-toggle" onclick="state.filtersOpen=!state.filtersOpen;render();">' + (state.filtersOpen ? "Hide filters" : "Filter") + (activeCount ? " (" + activeCount + ")" : "") + '</button>' +
+    '<label for="sortSel"><strong>Sort by</strong></label><select id="sortSel" onchange="state.sort=this.value;render();">' +
     '<option value="name"' + (state.sort==="name"?" selected":"") + '>Name (A-Z)</option>' +
     '<option value="rating"' + (state.sort==="rating"?" selected":"") + '>Highest rated</option>' +
     '<option value="reviews"' + (state.sort==="reviews"?" selected":"") + '>Most reviews</option></select>' +
-    '<span class="meta">' + list.length + ' places</span></div></div>';
+    '<span class="meta">' + list.length + ' places</span>' +
+    (chips ? '<span class="active-chips">' + esc(chips) + '</span>' : '') + '</div>';
+  if (state.filtersOpen) {
+    h += '<div class="filters"><h2>Find a place</h2>' +
+      '<div class="field"><label>Type</label>' + pillRow(["All","Dorms","Apartments","House"], state.type, "setType") + '</div>' +
+      '<div class="field"><label>Area</label>' + pillRow(areas, state.area, "setArea") + '</div>' +
+      '<div class="field"><label>What matters to you</label>' + pillRow(TAGS, state.matters, "setMatters") + '</div>' +
+      '<button class="btn" onclick="state.filtersOpen=false;render();">Show ' + list.length + ' places</button> ' +
+      '<button class="btn secondary" onclick="state.type=\'All\';state.area=\'All\';state.matters=\'\';render();">Clear filters</button></div>';
+  }
   if (!list.length) h += '<div class="empty">No places match that yet.<br><br><button class="btn secondary" onclick="state.q=\'\';state.type=\'All\';state.area=\'All\';state.matters=\'\';document.getElementById(\'topSearch\').value=\'\';render();">Clear filters</button> <button class="btn" onclick="openAddProperty()">Add a property</button></div>';
   else h += list.map(listingHTML).join("");
   return h;
